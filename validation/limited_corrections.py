@@ -78,7 +78,9 @@ def phase_error_sequence(output):
     w.start_worker(dict(task='result',directory=fake_path));worker=w.process;w.messages=ObserveQueue(w.messages)
     wait_until(lambda:w.process is None)
     assert len(terminals)==1;terminal=terminals[0]
-    assert '/Users/maintenance-fixture/' in terminal['message'] and 'C:' in terminal['message'] and 'Traceback' in terminal['traceback']
+    # OSError renders the native filename with repr(), escaping Windows separators.
+    expected = repr(str(Path(fake_path) / 'result_manifest.json'))
+    assert expected in terminal['message'] and 'Traceback' in terminal['traceback'], terminal
     original=terminal['message']+'\n\n'+terminal['traceback']
     assert w.last_error==original
     default_status=w.status.text()

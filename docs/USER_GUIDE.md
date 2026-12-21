@@ -1,22 +1,10 @@
-# DAS Workbench User Guide
+# DAS Workbench user guide
 
-**Version 0.3.4.post1 · Manuscript examples · 31 October 2026**
+[Illustrated guide](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_User_Guide.pdf) · [Five-minute demonstration](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_5min.mp4) · [Worked examples](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_Standalone_User_Guide.zip)
 
-This guide takes you from a local recording to a saved, numerically checked figure bundle. It uses the Svalbard, Mediterranean, Lake Zurich, Trondheimsfjord and OOI examples evaluated in the manuscript. No processing scripts are required for the graphical workflows.
+Choose **Recording analysis** for the Svalbard, Mediterranean, Lake Zurich and Trondheimsfjord examples. For compatible OOI files, start in **Local phase analysis**. Open [Array analysis](ARRAY_ANALYSIS.md) from either workspace to compare filters, inspect the f–k spectrum and map power along the cable.
 
-**Begin with the correct workspace.** The entry window is **Local phase analysis**, for compatible OOI OptaSense recordings. Choose **Recording analysis…** in its toolbar for the four native public-event files. These are distinct workflows with different input profiles, controls and stopping behavior.
-
-**What you need.** An Apple Silicon Mac, the application ZIP, a writable results folder, and the selected original recording for reanalysis. A saved example bundle is enough to inspect previously calculated results. Original recordings are not included in the source or application download. The exact filenames, public source links and fingerprints are in `examples/README.md` and `examples/recordings.json`.
-
-1. Download and verify the application ZIP against the release SHA256 manifest. Extract it and copy the app to Applications. The package is ad-hoc signed and not notarized; review macOS's trust prompt yourself. See `docs/INSTALLATION.md` for details and the source-build alternative.
-2. For a quick first look, choose **Synthetic demo** in the phase workspace, or **Recording analysis… → Open saved result…** and select one of the separate example-bundle folders.
-3. For a new analysis, follow **open → inspect → select → review settings → run → numerical verification → export → reopen**.
-
-**Guide map.** Sections 1–3 explain the native workflow. Sections 4–9 reproduce the four manuscript cases and the window comparison. Sections 10–12 cover OOI indexing, spectra and full-fibre overviews. Sections 13–15 explain saved files, stopping, troubleshooting and citation.
-
-**Screenshots.** These are genuine historical author-run packaged-GUI captures, not mockups. Native case captures are from v0.3.3; OOI captures are from the v0.3.4 timing edition, with one clearly identified v0.2.1 overview. Their controls and algorithms were checked against this release source. Capture versions and hashes are in `docs/SCREENSHOT_PROVENANCE.json`. They do not constitute fresh independent user testing or new benchmark runs.
-
-<!-- PAGE -->
+[Install the application](INSTALLATION.md) and choose a writable results folder. Try **Synthetic demo** or open one of the [saved result bundles](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.3.4.post1/DAS_Workbench_Example_Bundles.zip). To repeat an analysis from the raw measurements, select the matching [recording and recipe](../examples/README.md).
 
 ## 1 Open and inspect a native recording
 
@@ -38,7 +26,7 @@ For exact manuscript reproduction, open the recording and click **Load settings�
 
 For your own selection, enter **Start time (s)** and **Duration (s)**, then click **Apply seconds**. Alternatively enter a native-clock ISO timestamp and click **Apply timestamp**. Set **Section start**, **Section end** and **Trace position**, then **Apply section**. Check the accepted samples under **Advanced settings**.
 
-![Svalbard selection controls](screenshots/svalbard_selection.png)
+![Svalbard selection controls](screenshots/recording-analysis.png)
 
 *Svalbard manuscript selection: 39.9993 s start, 80.00015 s duration, 15,646.32–23,812.63 m from shore, and trace index 1999. Full values are in the supplied recipe.*
 
@@ -135,7 +123,7 @@ After the aligned analysis finishes, choose **Overview** in the presentation sel
 
 ![Lake Zurich eight panel overview in the application](screenshots/lake_overview.png)
 
-*Historical GUI preview of the manuscript's eight-panel content. The narrow preview can clip a long title; export is rendered from the saved full figure, independently of the temporary viewport. Enlarge the window or move the splitter when inspecting it.*
+*Lake Zurich playback. Expand the preview to see all eight panels. The export uses the full figure.*
 
 **Read the quantities separately.** DAS is publisher-scaled strain rate, not pressure. `/Recorder-C` is received pressure. `/Source` is nominal pressure at 1 m, not another receiver. Their spectral dB colour scales have different references.
 
@@ -165,7 +153,7 @@ Return to the **Local phase analysis** entry window. Choose **New / open project
 
 ![OOI collection catalogue](screenshots/ooi_catalogue.png)
 
-*Historical catalogue of the 960-file evaluation: 720 files at 200 Hz and 240 at 1000 Hz. A tutorial can start with just one file; this screenshot does not imply those collections are included in the download.*
+*The OOI catalogue includes 720 files at 200 Hz and 240 files at 1000 Hz. Begin with one file to explore the controls.*
 
 Read **Metadata / quality** and use **Validate time/status** when examining continuity and status coverage. Header sampling rate is authoritative; the pulse-rate text in a filename is not necessarily the stored sampling rate.
 
@@ -179,9 +167,9 @@ Start with channels `10200:10220` and the one-file interval in Section 10. Choos
 
 ![OOI spectral planning controls](screenshots/ooi_plan.png)
 
-*The historical screenshot uses a 120 s selection. Use the shorter one-file bounds above for your first run. Read the output/checkpoint estimate before clicking **Run analysis / add to queue**.*
+*The screenshot uses a 120 s selection. Use the shorter one-file bounds above for your first run. Read the output/checkpoint estimate before clicking **Run analysis / add to queue**.*
 
-Use **CPU · float64** first. Then, if available, repeat with **Apple GPU · CPU audited** in a new job. This path checks GPU FFT results against CPU and can fall back; it does not guarantee a speedup. File reading, conversion, reference checks and output writing can dominate elapsed time. Full-core GPU occupancy was not measured by these screenshots.
+Choose **CPU · float64** for the reference calculation. To compare an eligible OOI spectral job, run a second job with the Apple or NVIDIA GPU option. Check the processing record for the number of GPU batches accepted against the CPU reference.
 
 After completion, select a **Result channel**, inspect **PSD** and **Spectrogram**, and export. Keep frequency linear for the manuscript examples; **Log frequency (PSD)** changes the PSD display only.
 
@@ -197,7 +185,7 @@ Select an OOI run and its UTC interval. Click **Full-fibre three-panel overview�
 
 ![Saved 1000 Hz OOI three panel overview](screenshots/ooi_overview.png)
 
-*Historical v0.2.1 capture of a saved 1000 Hz, 30 s overview. The saved-result banner identifies its actual interval. The editable controls at right concern a different current selection and do not redefine the reopened result. Later releases retain these overview definitions.*
+*The saved-result banner gives the 30 s interval of this 1000 Hz overview. The editable controls define the next analysis.*
 
 The native trace and all-channel RMS use the full selected valid samples. Only the waterfall is display-reduced. Distance is along-fibre relative distance, not a map coordinate. Counts-to-radians scaling is not a conversion to pressure or strain.
 
@@ -240,7 +228,7 @@ For native cases, choose the intended presentation, click **Export figure and da
 
 ## 15 Citation support and scope
 
-**Application.** Shashidhar Siddagangaiah, DAS Workbench, version 0.3.4.post1. Department of Systems Engineering and Naval Architecture, National Taiwan Ocean University, Keelung, Taiwan. ORCID: https://orcid.org/0000-0001-7248-6538. Contact: shashi.18j@gmail.com. Use the release's `CITATION.cff`; no archival DOI has been assigned.
+**Application.** Shashidhar Siddagangaiah, DAS Workbench, version 0.4.0. Department of Systems Engineering and Naval Architecture, National Taiwan Ocean University, Keelung, Taiwan. ORCID: https://orcid.org/0000-0001-7248-6538. Contact: shashi.18j@gmail.com. See [CITATION.cff](../CITATION.cff).
 
 **Source recordings.** Cite the original creators and record used in your work:
 
@@ -251,9 +239,3 @@ For native cases, choose the intended presentation, click **Export figure and da
 - Ocean Observatories Initiative DAS experiment and its data-use policy: https://oceanobservatories.org/pi-instrument/rapid/
 
 The four Zenodo example datasets and their derived plots retain CC BY 4.0 attribution. Application code and original guide prose are MIT licensed. Dependency notices, including Qt/PySide terms and source access, accompany the release.
-
-**What has been evaluated.** Author-run packaged workflows and independent numerical references support the documented cases. The public packaging update passes the source regression suite and packaged maintenance checks. These are not independent participant tests or a clean-machine installation study. Windows/NVIDIA, broader vendor coverage, physical calibration and automated source classification remain outside the demonstrated scope.
-
-The manuscript's CPU/GPU performance figure summarizes separate measured benchmark records. The GUI provides the underlying analysis workflows; this guide does not claim that its multi-trial benchmark chart is itself a native GUI export. No new speed or GPU utilization result is inferred from tutorial screenshots.
-
-For full definitions, consult `docs/SCIENTIFIC_SCOPE.md`; for exact recipes and data fingerprints, consult `examples/`; for release checks and gates, consult `docs/VALIDATION.md`.

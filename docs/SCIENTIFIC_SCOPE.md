@@ -34,7 +34,7 @@ Received-pressure SPL is enabled only for the qualified received-pressure profil
 
 **Numerical verification** compares saved native products with a separate CPU reference using the matching source. Sidecars bind the data/settings identity and report checks and tolerances. Passed numerical verification does not prove species identity, physical calibration, gauge interpretation, synchronization or source localization. A reopened historical Passed sidecar is historical evidence, not a new run.
 
-The OOI Apple-GPU path runs supported FFT work through MLX at float32, compares against CPU float64 and records acceptance or fallback. CPU work, reading, conversion, transfer/materialization, comparison and output writing remain part of execution. This conservative path can be slower than CPU. Selecting it does not establish GPU occupancy or guarantee use of every core. The native event workspace remains CPU float64.
+On eligible OOI phase spectra the application can run float32 FFTs using Apple MLX or NVIDIA CuPy. Each batch is compared with the CPU float64 reference. A rejected or unavailable batch retains the CPU result. Execution records identify the backend used. RMS, native event processing, bandpass, detrending, array maps and spatial transforms use CPU float64.
 
 ## Saved products and stopping
 

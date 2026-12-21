@@ -1,0 +1,93 @@
+{
+  "schema": "array-1",
+  "version": "0.4.0",
+  "backend": "CPU float64",
+  "numpy": "2.5.4",
+  "scipy": "1.18.0",
+  "recording": {
+    "name": "data",
+    "profile": "svalbard-mat5-1",
+    "n": 199982,
+    "c": 2000,
+    "fs": 645.1612903225806,
+    "unit": "nanostrain",
+    "origin": "2020-06-27T19:22:55Z",
+    "coord": "Distance from shore (m)",
+    "physical": true,
+    "quantity": "Longitudinal strain, source declared",
+    "note": "Unit convention recognized; values retained without conversion Source-declared nanostrain; no pressure calibration",
+    "clock": "UTC associated by repository; native timestamp has no timezone",
+    "gauge": 8.170401526197452,
+    "source_sha": "e8e91c57232a4126c8857e06fd30e25b05557ea84423e2d52bda22aaabdbedf7"
+  },
+  "sources": [
+    {
+      "name": "20200627_192255_ch05001_to_ch07000_whale_raw_L310s.mat",
+      "bytes": 3201638976,
+      "mtime_ns": 1792768788020000000
+    }
+  ],
+  "decoded_sha256": "6a7ad1ab7c926b1d06fa57add33b97da935d469670d7c7c59b8cdf665297d5c1",
+  "scale": null,
+  "recipe": {
+    "schema": "array-1",
+    "group": "data",
+    "first": 0,
+    "stop": 2000,
+    "step": 1,
+    "trace": 1999,
+    "start": 25806,
+    "end": 77419,
+    "window": 1290,
+    "hop": 129,
+    "trim": 0,
+    "lo": 30.0,
+    "hi": 60.0,
+    "l0": 15.0,
+    "l1": 30.0,
+    "h0": 60.0,
+    "h1": 75.0,
+    "order": 4,
+    "bandpass": true,
+    "time_detrend": "constant",
+    "detrend": "constant",
+    "fk": "Off",
+    "vmin": 1400.0,
+    "vmax": 5000.0,
+    "sigma": 2.0,
+    "width": 250.0,
+    "budget": 25.0,
+    "origin": null,
+    "full_fk": false
+  },
+  "plan": {
+    "channels": 2000,
+    "samples": 51613,
+    "frames": 391,
+    "df": 0.5001250312578144,
+    "dx": 4.0851975987994,
+    "residual_m": 0.008754377187869977,
+    "peak": 4395824384,
+    "output": 82156400,
+    "origin": 15646.32,
+    "duration": 80.00015,
+    "nyquist": 322.5806451612903,
+    "k_nyquist": null,
+    "dk": null,
+    "edge_samples": 296
+  },
+  "branches": [
+    "raw",
+    "bp"
+  ],
+  "catalogue": null,
+  "median_db": {
+    "raw": null,
+    "bp": null
+  },
+  "statistics": {
+    "sections": 32,
+    "selected": 8
+  },
+  "elapsed_s": 12.623108624999986
+}

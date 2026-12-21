@@ -172,6 +172,9 @@ class MainWindow(Q.QMainWindow):
         bar=self.addToolBar("Project");bar.setMovable(False)
         public_action=bar.addAction("Recording analysis…")
         public_action.triggered.connect(self.open_public_workspace)
+        from .array_ui import launch as arrays
+        self.array_action=bar.addAction('Array analysis…')
+        self.array_action.triggered.connect(lambda:arrays(self))
         from .presentation import about_text
         bar.addAction('About').triggered.connect(lambda:Q.QMessageBox.information(self,'About DAS Workbench',about_text()))
         for label,fn in [("New / open project",self.choose_project),("Open file",self.open_file),("Add folder",self.add_folder),
@@ -200,7 +203,7 @@ class MainWindow(Q.QMainWindow):
         browse=Q.QPushButton("Open result…");browse.clicked.connect(self.browse_result);row.addWidget(browse);ll.addLayout(row)
         split.addWidget(left)
         middle=Q.QWidget();ml=Q.QVBoxLayout(middle);ml.setContentsMargins(3,0,3,0)
-        self.snapshot=Q.QLabel("No calculated result");self.snapshot.setWordWrap(True);self.snapshot.setStyleSheet("background:#eaf2f5;padding:8px;");ml.addWidget(self.snapshot)
+        self.snapshot=Q.QLabel("No calculated result");self.snapshot.setTextFormat(QtCore.Qt.TextFormat.PlainText);self.snapshot.setWordWrap(True);self.snapshot.setStyleSheet("background:#eaf2f5;padding:8px;");ml.addWidget(self.snapshot)
         self.tabs=Q.QTabWidget();ml.addWidget(self.tabs,1)
         self.wave=pg.PlotWidget(title="Waveform · min/max envelope");self.wave.setLabel("bottom","Elapsed time","s")
         self.tabs.addTab(self.wave,"Waveform")
@@ -242,7 +245,7 @@ class MainWindow(Q.QMainWindow):
         self.band=Q.QLineEdit("1:20");self.band.setToolTip("One or more Hz bands: 1:20,20:40. Empty means no band summaries.")
         self.backend=Q.QComboBox();self.backend.addItem("CPU · float64","cpu");self.backend.addItem("Auto · conservative","auto")
         if platform.system()=="Darwin" and platform.machine()=="arm64":self.backend.addItem("Apple GPU · CPU audited","mlx")
-        if importlib.util.find_spec("cupy") is not None:self.backend.addItem("NVIDIA GPU · CPU audited","cupy")
+        if importlib.util.find_spec("cupy") is not None:self.backend.addItem("NVIDIA GPU · experimental, CPU audited","cupy")
         self.ac=Q.QCheckBox("AC-RMS: selection-wide mean")
         self.strict=Q.QCheckBox("Exclude all status warnings")
         self.save_spec=Q.QCheckBox("Store spectrogram windows");self.save_spec.setChecked(True)
@@ -291,7 +294,7 @@ class MainWindow(Q.QMainWindow):
         def write():
             path,_=Q.QFileDialog.getSaveFileName(dialog,"Save diagnostic report","","Text (*.txt)")
             if path:
-                try:Path(path).write_text(content,encoding="utf8")
+                try:Path(path).write_bytes(content.encode("utf8"))
                 except Exception as exc:self.error(exc)
         save.clicked.connect(write)
         close=Q.QDialogButtonBox(Q.QDialogButtonBox.Close);close.rejected.connect(dialog.reject);layout.addWidget(close)
@@ -659,6 +662,26 @@ class MainWindow(Q.QMainWindow):
                 self.spec.setTitle(f"Spectrogram PSD · dB re 1 {amp}²/Hz")
         self.levels.clear();self.levels.plot(view["rms_time"],view["rms"],pen=pg.mkPen("#176c80",width=1.2));self.levels.setLabel("left",f"{'AC-' if r['ac_rms'] else ''}RMS",amp)
         self.snapshot.setText(f"Saved result · channel {view['channel']} · {r['quantity']} · {r['fs']:g} Hz\n{iso(manifest['selection']['first_us'])} → {iso(manifest['selection']['end_exclusive_us'])} · {r['window']}-sample Hann / {r['stft_hop']}-sample STFT hop")
+        records = manifest.get("backends", [])
+        reasons = [row["fallback"] for row in records if row.get("fallback")]
+        cuda = sum(row["batches"] for row in records if row.get("executed") == "cupy")
+        metal = sum(row["batches"] for row in records if row.get("executed") == "mlx")
+        if reasons:
+            label = "CPU fallback · see result details"
+            if cuda:
+                label += f" · {cuda} CUDA batches retained"
+            if metal:
+                label += f" · {metal} Apple MLX batches retained"
+        elif metal:
+            audited = all(row.get("cpu_audit_each_batch") for row in records if row.get("executed") == "mlx")
+            label = f"Apple MLX · {metal} spectral batches" + (" · CPU audited" if audited else "")
+        elif cuda:
+            audited = all(row.get("cpu_audit_each_batch") for row in records if row.get("executed") == "cupy")
+            label = f"NVIDIA CUDA · {cuda} spectral batches" + (" · CPU audited" if audited else "")
+        else:
+            label = " · ".join(sorted({row["executed"].upper() for row in records}))
+        self.snapshot.setText(self.snapshot.text() + "\n" + label)
+        self.snapshot.setToolTip("\n".join(reasons))
         self.details.setPlainText(json.dumps(manifest,indent=2))
         stats=read_json(Path(directory)/"statistics.json")
         selected_stats=next((x for x in stats if x["channel"]==view["channel"]),{})

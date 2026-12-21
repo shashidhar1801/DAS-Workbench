@@ -1,45 +1,56 @@
-# Installation and building
+# Install DAS Workbench
 
-## Packaged Mac application
+Download an [application package](https://github.com/shashidhar1801/DAS-Workbench/releases/tag/v0.4.0) for your computer. Compare its SHA-256 digest with [the release checksums](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/SHA256SUMS.txt). In macOS Terminal use `shasum -a 256 <archive>`. In Windows PowerShell use `Get-FileHash -Algorithm SHA256 -LiteralPath <archive>`, replacing `<archive>` with the ZIP path.
 
-The packaged release targets Apple Silicon (`arm64`) macOS. It was built and checked on the author's Mac; it has not been tested on an independent clean machine. Do not infer a tested minimum macOS version from the build's deployment metadata.
+**Mac** — Extract the ZIP and move **DAS Workbench.app** to Applications.
 
-1. Download `DAS_Workbench_0.3.4.post1_macOS_arm64.zip` and the release `SHA256SUMS.txt`.
-2. In Terminal, run `shasum -a 256 DAS_Workbench_0.3.4.post1_macOS_arm64.zip` and compare the full value with the manifest.
-3. Extract the archive. Copy `DAS Workbench.app` to Applications or a user-writable Applications folder. Launch that exact copy; older copies share the application identifier.
-4. The package has an ad-hoc signature and is **not notarized**. macOS may require the user to review it under System Settings > Privacy & Security > Open Anyway after an initial launch attempt. Make that trust decision yourself. Do not disable Gatekeeper globally or use recursive quarantine-removal commands.
-5. Choose a writable output folder with sufficient space. Source recordings are read-only. For external drives, keep the volume mounted during analysis and verification.
+**Windows** — Choose the CPU package for general use or the CUDA package for NVIDIA processing. Select **Extract All**, then open **DAS Workbench.exe** inside the extracted folder. Keep the accompanying `_internal` folder beside the executable.
 
-No Python installation is needed for the packaged app. The source route below is available if you prefer to inspect and run the code locally.
+Keep the [runtime notices](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_Runtime_Notices.txt) with the application. The application includes its Python runtime. Start with **Synthetic demo** or follow the [illustrated guide](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_User_Guide.pdf). Choose a writable folder for results and keep the source files available when you repeat a calculation.
 
-## Run from source
+## Build from source
 
-Use Python 3.12 on Apple Silicon macOS for the evaluated environment. From the repository root:
+Use Python 3.12 in a separate environment for each target. Run these commands from the source root.
 
-```sh
+### macOS on Apple silicon
+
+~~~sh
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -e '.[metal,test,build]'
-python -m das_workbench
-```
-
-The exact historical build environment is recorded in `packaging/requirements-macos-arm64.lock.txt`. For a matching environment, install that lock file before the editable package. Some optional Qt packages in the lock are build-environment dependencies and are not all included in the app. Changing pinned versions requires new verification; it is not covered by the historical numerical acceptance records.
-
-For native recordings, the application also exposes `python -m das_workbench public-gui`. The ordinary entry window opens the same native workspace through **Recording analysis…**. Use `python -m das_workbench --help` for supported command-line functions.
-
-## Tests and rebuilding
-
-```sh
-QT_QPA_PLATFORM=offscreen python -m pytest tests -q
-python -m PyInstaller --noconfirm --clean packaging/DAS_Workbench.spec
+python -m pip install -r packaging/requirements-macos-arm64.lock.txt
+python -m pip install --no-deps -e ".[metal,test,build]"
+python -m pip check
+QT_QPA_PLATFORM=offscreen python -m pytest -q
+python -m PyInstaller --clean packaging/DAS_Workbench.spec
 codesign --verify --deep --strict 'dist/DAS Workbench.app'
-```
+~~~
 
-The spec builds on the target platform and bundles an inspectable on-disk library layout. Its public-distribution filter omits the unused Qt virtual-keyboard component. Check the final bundle for that component and verify the signature after every packaging change. Re-run the tests and real-data checks after replacing a dependency.
+### Windows x64
+
+The shared tree contains both platform backends. To reproduce the source used for an individual Windows package, start with a fresh 0.4.0 checkout and run `git apply packaging/windows/c4.patch` for the CPU build or `git apply packaging/windows/g2.patch` for CUDA. The matching [SHA-256 lists](../packaging/windows) identify the Python modules, tests, packaging specification and project file used for each build. The Mac application uses the shared tree directly.
+
+In PowerShell, use `c4` for a CPU environment. For the NVIDIA build, set `$Target` to `g2` before running the block. The g2 environment includes CUDA 13 libraries and CuPy. Use a compatible NVIDIA driver.
+
+~~~powershell
+$Target = "c4"
+$env:DAS_BUILD_CUDA = if ($Target -eq "g2") { "1" } else { "0" }
+$env:PYTHONUTF8 = "1"
+$env:PYTHONNOUSERSITE = "1"
+py -3.12 -m venv ".venv-$Target"
+$Py = ".\.venv-$Target\Scripts\python.exe"
+& $Py -m pip install --only-binary=:all: -r "packaging/requirements-windows-$Target.lock.txt"
+& $Py -m pip install --no-deps -e ".[test,build]"
+& $Py -m pip check
+& $Py -m pytest -q -ra
+& $Py -m PyInstaller --distpath "dist-$Target" --workpath "work-$Target" packaging/DAS_Workbench.spec
+~~~
+
+Keep the complete output folder together. The Windows packages use their own runtime and a process-local library search path.
+
+## Run without packaging
+
+Run `python -m das_workbench` in the selected environment. Use `python -m das_workbench public-gui` for the recording workspace or `python -m das_workbench array-gui` for the array workspace.
 
 ## Replaceable dependencies
 
-Qt/PySide are dynamically loaded libraries. No restriction is imposed on modifying them or reverse engineering the application to debug such modifications. The simplest replacement route is to build the upstream dependency version you want, install it in a separate Python environment, install this application from source, and rebuild the bundle with the supplied spec. Replacing libraries inside an existing Mac bundle invalidates its signature; rebuild or ad-hoc sign the modified copy as appropriate. Preserve all dependency notices.
-
-Exact upstream Qt and PySide source locations and local licence texts are listed in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md). Raw datasets and the author's external-drive layout are not needed to install the software.
+Qt and PySide load dynamically. You may replace the libraries and debug your modifications. To rebuild, install your chosen dependency in an isolated environment, install the application from source and run the packaging command again. Preserve the [dependency notices](../THIRD_PARTY_NOTICES.md) and verify the resulting application.

@@ -1,5 +1,15 @@
 # Release history
 
+## 0.4.0
+
+- Added **Array analysis** to both existing windows with native stream selection and explicit resource estimates.
+- Added CPU float64 time and frame detrending, forward–reverse Butterworth filtering, channel-by-frame target power, section ranking, signed f–k display and a symmetric apparent-speed filter.
+- Added optional North Baseline association scoring, saved trace checks, separate array bundle format and a cooperative stop control.
+- Kept original project, spectral checkpoint, overview and native event workflows. The new array window uses bounded in-memory selections.
+- Added Windows x64 build profiles for CPU and NVIDIA CUDA alongside Apple silicon MLX.
+- Added the illustrated guide, narrated demonstration and worked examples.
+- See [Array analysis](docs/ARRAY_ANALYSIS.md) for examples, units, geometry gates and reproducibility limits.
+
 ## 0.3.4.post1 public distribution preparation
 
 - Added an illustrated user guide, manuscript recipes, dataset citations, source/build instructions and scoped validation documentation.

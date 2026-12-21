@@ -1,0 +1,95 @@
+{
+  "schema": "array-1",
+  "version": "0.4.0",
+  "backend": "CPU float64",
+  "numpy": "2.5.4",
+  "scipy": "1.18.0",
+  "recording": {
+    "name": "/data",
+    "profile": "asn-hdf5-1",
+    "n": 5682,
+    "c": 10500,
+    "fs": 568.2068184818218,
+    "unit": "native unit",
+    "origin": "2020-03-03T08:54:37.824000+00:00",
+    "coord": "Distance along fibre (m)",
+    "physical": true,
+    "quantity": "Native signal amplitude; quantity metadata conflict",
+    "note": "Quantity metadata conflict; stored values retained without conversion Unresolved quantity calibration",
+    "clock": "Interrogator clock; no AIS correction",
+    "gauge": 4.085200763098726,
+    "source_sha": "6908a9d9d0576de02a386449a17502fbc290f5eb29ac7ed6c28116bcaf382655"
+  },
+  "sources": [
+    {
+      "name": "085437.hdf5",
+      "bytes": 238744024,
+      "mtime_ns": 1792748927370000000
+    }
+  ],
+  "decoded_sha256": "b4096fc7244c2a79574c2ee1f0b10992062d9cdd5d7007c93adfa9fb65f3ec74",
+  "scale": null,
+  "recipe": {
+    "schema": "array-1",
+    "group": "/data",
+    "first": 64,
+    "stop": 10500,
+    "step": 1,
+    "trace": 500,
+    "start": 0,
+    "end": 5682,
+    "window": 568,
+    "hop": 57,
+    "trim": 0,
+    "lo": 20.0,
+    "hi": 90.0,
+    "l0": 5.0,
+    "l1": 20.0,
+    "h0": 90.0,
+    "h1": 145.0,
+    "order": 4,
+    "bandpass": true,
+    "time_detrend": "constant",
+    "detrend": "constant",
+    "fk": "Hybrid",
+    "vmin": 1400.0,
+    "vmax": 5000.0,
+    "sigma": 2.0,
+    "width": 1000.0,
+    "budget": 25.0,
+    "origin": null,
+    "full_fk": false
+  },
+  "plan": {
+    "channels": 10436,
+    "samples": 5682,
+    "frames": 90,
+    "df": 1.000364117045461,
+    "dx": 2.042600381549363,
+    "residual_m": 3.637978807091713e-12,
+    "peak": 5899423624,
+    "output": 104070944,
+    "origin": 130.72642441915923,
+    "duration": 9.999880000000001,
+    "nyquist": 284.1034092409109,
+    "k_nyquist": 0.24478601126116387,
+    "dk": 4.6911845776382495e-05,
+    "edge_samples": 198
+  },
+  "branches": [
+    "raw",
+    "bp",
+    "fk"
+  ],
+  "catalogue": null,
+  "median_db": {
+    "raw": null,
+    "bp": null,
+    "fk": null
+  },
+  "statistics": {
+    "sections": 21,
+    "selected": 6
+  },
+  "elapsed_s": 7.035889624999982
+}

@@ -1,0 +1,247 @@
+1
+00:00:01,399 --> 00:00:04,423
+How far along a fibre can you follow a sound?
+
+2
+00:00:05,822 --> 00:00:10,601
+In five minutes, we’ll explore five recordings with
+DAS Workbench.
+
+3
+00:00:12,336 --> 00:00:17,528
+Open Recording analysis for a single recording or
+several synchronised sensors.
+
+4
+00:00:17,864 --> 00:00:23,664
+Array analysis adds filtering and maps. The project
+window handles long recordings.
+
+5
+00:00:24,710 --> 00:00:29,860
+In Recording analysis, choose Open recording and
+select the Svalbard file.
+
+6
+00:00:30,570 --> 00:00:35,290
+Check the signal group, clock and units. This fibre
+measures strain.
+
+7
+00:00:37,023 --> 00:00:41,407
+Choose Load settings and open the Svalbard recipe
+supplied with the guide.
+
+8
+00:00:42,430 --> 00:00:46,977
+Check the selected channel and time interval, then
+preview the native trace.
+
+9
+00:00:49,537 --> 00:00:53,085
+Choose Run analysis and give the result a new folder
+name.
+
+10
+00:00:54,623 --> 00:00:58,463
+The waterfall shows time along the bottom and
+distance up the side.
+
+11
+00:01:00,802 --> 00:01:04,560
+The average spectrum has its largest peak near half a
+hertz.
+
+12
+00:01:05,361 --> 00:01:11,198
+The spectrogram also reveals short, descending
+features between thirty and sixty hertz.
+
+13
+00:01:12,745 --> 00:01:17,524
+Choose Numerical verification while the original
+recording is still available.
+
+14
+00:01:18,269 --> 00:01:23,255
+Review the individual checks, then export the figure
+and its data together.
+
+15
+00:01:25,350 --> 00:01:29,787
+Open the Mediterranean recording and load the window
+comparison recipe.
+
+16
+00:01:31,137 --> 00:01:34,650
+Compare the same trace with one and four second
+windows.
+
+17
+00:01:36,427 --> 00:01:42,767
+Both views show energy near twenty-one hertz. The
+longer window separates frequencies more finely.
+
+18
+00:01:43,194 --> 00:01:47,573
+Look at the edges. Fewer complete frames fit inside
+the recording.
+
+19
+00:01:49,209 --> 00:01:52,440
+Open the lake playback and load the three-stream
+recipe.
+
+20
+00:01:53,649 --> 00:01:58,791
+Follow the same thirty seconds through the fibre,
+hydrophone and source reference.
+
+21
+00:02:01,146 --> 00:02:05,520
+The hydrophone measures pressure, while the fibre
+records strain rate.
+
+22
+00:02:06,667 --> 00:02:10,854
+Compare when the bursts arrive. Each receiver keeps
+its own units.
+
+23
+00:02:12,620 --> 00:02:17,643
+In the vessel recording, inspect the waveform and the
+twenty to ninety hertz band.
+
+24
+00:02:18,263 --> 00:02:23,380
+The strongest section by overall amplitude ranks last
+by relative band energy.
+
+25
+00:02:25,393 --> 00:02:29,550
+Switch to Array analysis and open the North cable
+minute shown here.
+
+26
+00:02:30,943 --> 00:02:34,607
+Choose the OOI preset, then press Apply preset.
+
+27
+00:02:36,823 --> 00:02:40,891
+Read the channel limits and step. The stop index is
+excluded.
+
+28
+00:02:41,714 --> 00:02:47,177
+Every second channel enters this analysis. The trace
+must belong to that selection.
+
+29
+00:02:48,903 --> 00:02:52,485
+Keep mean removal for the trace and for each spectral
+frame.
+
+30
+00:02:53,388 --> 00:02:59,097
+The target runs from fourteen to twenty-eight hertz.
+The adjacent bands provide context.
+
+31
+00:03:00,704 --> 00:03:05,030
+Enable the zero-phase bandpass and set the spatial
+mode to Hybrid.
+
+32
+00:03:05,734 --> 00:03:11,296
+Both filters start with the same centred waveform, so
+you can compare their effects.
+
+33
+00:03:13,034 --> 00:03:18,292
+For this minute, use Pair HDF5 to attach the matching
+arrival catalogue.
+
+34
+00:03:19,326 --> 00:03:22,966
+Check the memory estimate, then choose Analyse
+selection.
+
+35
+00:03:24,756 --> 00:03:29,092
+Read the spectral map horizontally for time and
+vertically for distance.
+
+36
+00:03:29,848 --> 00:03:35,244
+The lower profile shows where the chosen band stands
+out against neighbouring frequencies.
+
+37
+00:03:37,081 --> 00:03:41,182
+Open Trace and PSD and switch from Baseline to
+Bandpass.
+
+38
+00:03:42,263 --> 00:03:46,919
+Select Hybrid to see how spatial filtering changes
+the same arrivals.
+
+39
+00:03:49,187 --> 00:03:54,124
+Open Signed f–k to inspect energy by frequency and
+spatial wavenumber.
+
+40
+00:03:55,310 --> 00:03:58,813
+The panel on the right shows the part favoured by the
+filter.
+
+41
+00:04:00,969 --> 00:04:05,836
+Use Check trace, then Export bundle to save the maps
+and section scores.
+
+42
+00:04:06,805 --> 00:04:11,031
+Select Reopen bundle to recover the result and check
+its integrity.
+
+43
+00:04:12,398 --> 00:04:17,305
+In the project window, add recording folders and
+check the continuous runs.
+
+44
+00:04:17,703 --> 00:04:23,602
+Generate a full-fibre overview to compare the
+waterfall, one trace and channel amplitudes.
+
+45
+00:04:24,513 --> 00:04:29,728
+Start with the CPU. For phase spectra you can also
+choose an Apple or NVIDIA GPU.
+
+46
+00:04:30,241 --> 00:04:35,487
+The application checks each batch of Fourier
+transforms against the CPU calculation.
+
+47
+00:04:36,727 --> 00:04:41,645
+Choose Pause and let the current unit finish. Select
+the paused job and resume it.
+
+48
+00:04:42,372 --> 00:04:47,273
+Use the Spectrogram and PSD tabs to inspect the
+completed analysis.
+
+49
+00:04:48,599 --> 00:04:53,122
+Export the figure and data. Keep the entire result
+folder together.
+
+50
+00:04:53,721 --> 00:04:59,401
+Use the illustrated guide and supplied recipes to
+repeat these examples on your workstation.

@@ -1,0 +1,92 @@
+{
+  "schema": "array-1",
+  "version": "0.4.0",
+  "backend": "CPU float64",
+  "numpy": "2.5.4",
+  "scipy": "1.18.0",
+  "recording": {
+    "name": "Processed phase",
+    "profile": "OOI",
+    "n": 12000,
+    "c": 32600,
+    "fs": 200.0,
+    "unit": "rad",
+    "origin": "2021-11-04T00:00:02.025000Z",
+    "coord": "Along fibre (m)",
+    "physical": true,
+    "note": "Phase retained in radians. No conversion to strain or pressure.",
+    "gauge": 51.0476188659668,
+    "clock": "UTC",
+    "quantity": "Processed phase"
+  },
+  "sources": [
+    {
+      "name": "North-C1-LR-P1kHz-GL50m-Sp2m-FS200Hz_2021-11-04T000002Z.h5",
+      "bytes": 817861913,
+      "mtime_ns": 1792568308000000000
+    }
+  ],
+  "decoded_sha256": "b3eca136d5381b4612bc3d396482deb93bcd4727fab38383301a60c68a406acc",
+  "scale": 9.587379924285257e-05,
+  "recipe": {
+    "schema": "array-1",
+    "group": "Processed phase",
+    "first": 4000,
+    "stop": 5024,
+    "step": 1,
+    "trace": 4500,
+    "start": 0,
+    "end": 2000,
+    "window": 200,
+    "hop": 100,
+    "trim": 200,
+    "lo": 14.0,
+    "hi": 28.0,
+    "l0": 7.0,
+    "l1": 14.0,
+    "h0": 28.0,
+    "h1": 35.0,
+    "order": 4,
+    "bandpass": true,
+    "time_detrend": "linear",
+    "detrend": "constant",
+    "fk": "Spectrum",
+    "vmin": 1400.0,
+    "vmax": 5000.0,
+    "sigma": 2.0,
+    "width": 1000.0,
+    "budget": 25.0,
+    "origin": null,
+    "full_fk": true
+  },
+  "plan": {
+    "channels": 1024,
+    "samples": 2000,
+    "frames": 15,
+    "df": 1.0,
+    "dx": 2.0419046878814697,
+    "residual_m": 0.0,
+    "peak": 1240011264,
+    "output": 65479600,
+    "origin": 8167.618751525879,
+    "duration": 10.0,
+    "nyquist": 100.0,
+    "k_nyquist": 0.24486941186209982,
+    "dk": 0.0004782605700431637,
+    "edge_samples": 193
+  },
+  "branches": [
+    "raw",
+    "bp"
+  ],
+  "catalogue": null,
+  "median_db": {
+    "raw": null,
+    "bp": null
+  },
+  "statistics": {
+    "sections": 2,
+    "selected": 1
+  },
+  "elapsed_s": 0.17859454099925642
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "array-1",
+  "version": "0.4.0",
+  "backend": "CPU float64",
+  "numpy": "2.5.4",
+  "scipy": "1.18.0",
+  "recording": {
+    "name": "/DAS",
+    "profile": "lake-hdf5-2",
+    "n": 166369,
+    "c": 946,
+    "fs": 5000.0,
+    "unit": "(nm/m)/s",
+    "origin": "2022-01-26T04:46:24.601960+00:00",
+    "coord": "Channel index",
+    "physical": false,
+    "quantity": "Published strain-rate integers (scaling already applied)",
+    "note": "Publisher code scales before int16 storage; identity interpretation; extrema require QC. Distance endpoints do not supply a coordinate vector. Publisher scaling; quantized int16; QC dependent",
+    "clock": "Explicit timezone-aware timestamp attributes",
+    "gauge": null,
+    "source_sha": "ccc1e437ab35912018c3de1a1fed5ef56789095dce515bd4658a45ea940a110d"
+  },
+  "sources": [
+    {
+      "name": "2022-01-26--04-46-16--Humpback.h5",
+      "bytes": 355911896,
+      "mtime_ns": 1792749107660000000
+    }
+  ],
+  "decoded_sha256": "c5ec4131602fe12c373384800e9f33887326cdb95096f734ff66954ea48bcbe1",
+  "scale": null,
+  "recipe": {
+    "schema": "array-1",
+    "group": "/DAS",
+    "first": 0,
+    "stop": 946,
+    "step": 1,
+    "trace": 820,
+    "start": 50,
+    "end": 150050,
+    "window": 500,
+    "hop": 250,
+    "trim": 0,
+    "lo": 100.0,
+    "hi": 2000.0,
+    "l0": 20.0,
+    "l1": 100.0,
+    "h0": 2000.0,
+    "h1": 2400.0,
+    "order": 4,
+    "bandpass": true,
+    "time_detrend": "constant",
+    "detrend": "constant",
+    "fk": "Off",
+    "vmin": 1400.0,
+    "vmax": 5000.0,
+    "sigma": 2.0,
+    "width": 16.0,
+    "budget": 25.0,
+    "origin": null,
+    "full_fk": false
+  },
+  "plan": {
+    "channels": 946,
+    "samples": 150000,
+    "frames": 599,
+    "df": 10.0,
+    "dx": 1.0,
+    "residual_m": null,
+    "peak": 5628173520,
+    "output": 78649264,
+    "origin": 0.0,
+    "duration": 30.0,
+    "nyquist": 2500.0,
+    "k_nyquist": null,
+    "dk": null,
+    "edge_samples": 248
+  },
+  "branches": [
+    "raw",
+    "bp"
+  ],
+  "catalogue": null,
+  "median_db": {
+    "raw": null,
+    "bp": null
+  },
+  "statistics": {
+    "sections": 60,
+    "selected": 15
+  },
+  "elapsed_s": 7.103653334000228
+}

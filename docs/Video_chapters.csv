@@ -1,0 +1,26 @@
+Start,End,Topic,Recording or workspace,Guide pages
+00:00,00:12,Explore a sound along a fibre,OOI North,1
+00:12,00:24,Choose a workspace,Workspaces,1–3
+00:24,00:36,Inspect the recording,Svalbard,4–5
+00:36,00:48,Load the selection,Svalbard,6–7
+00:48,01:00,Read the cable view,Svalbard,7–8
+01:00,01:12,Relate the spectrum to the trace,Svalbard,8
+01:12,01:24,Check the numerical result,Svalbard,7–8
+01:24,01:36,Change the spectral window,Mediterranean,9–10
+01:36,01:48,Hold the selection fixed,Mediterranean,10
+01:48,02:00,Align the receivers,Lake Zurich,11
+02:00,02:12,Compare like quantities,Lake Zurich,11
+02:12,02:24,Choose a measure,Trondheimsfjord,12
+02:24,02:36,Open the North cable example,OOI North,13
+02:36,02:48,Check the aperture,OOI North,13
+02:48,03:00,Set the frequency band,OOI North,14
+03:00,03:12,Compare two filters,OOI North,15
+03:12,03:24,Pair the arrival times,OOI North,16
+03:24,03:36,Find a feature on the map,OOI North,17
+03:36,03:48,Inspect one channel,OOI North,17
+03:48,04:00,Read the spatial filter,OOI North,18
+04:00,04:12,Verify and reopen,OOI North,19
+04:12,04:24,Explore a longer recording,OOI North,20–21
+04:24,04:36,Choose the processor,OOI North,22
+04:36,04:48,Resume a spectral job,OOI North,23
+04:48,05:00,Share a reproducible result,OOI North,23–24

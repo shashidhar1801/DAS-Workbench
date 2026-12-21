@@ -32,10 +32,11 @@ def update(path, **fields):
 
 
 def _alive(pid):
-    if not pid:return False
-    try:os.kill(pid,0);return True
-    except ProcessLookupError:return False
-    except PermissionError:return True
+    # A signal-zero probe can terminate a process on Windows.
+    import psutil
+    if type(pid) is not int or not 0 < pid <= 2147483647:
+        return False
+    return psutil.pid_exists(pid)
 
 
 def reconcile(path, force=False):

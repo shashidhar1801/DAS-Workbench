@@ -36,11 +36,11 @@ def capture(w,path,app):
     if not path.stem.startswith(('06_','07_')):return
     ratio=4;image=QImage(w.width()*ratio,w.height()*ratio,QImage.Format_ARGB32);image.setDevicePixelRatio(ratio);image.fill(0xffffffff)
     painter=QPainter(image);w.render(painter,QPoint(0,0));painter.end();image.save(str(path.with_name(path.stem+'_qt4x.png')))
-    dump(path.with_suffix('.capture.json'),dict(method='Actual QWidget.render into a device-pixel-ratio 4 image; widgets repainted, no bitmap resampling or label replacement',logical_size=[w.width(),w.height()],native_grab_dpr=w.devicePixelRatioF(),render_dpr=ratio,pixels=[image.width(),image.height()],version='0.3.4'))
+    dump(path.with_suffix('.capture.json'),dict(method='Actual QWidget.render into a device-pixel-ratio 4 image; widgets repainted, no bitmap resampling or label replacement',logical_size=[w.width(),w.height()],native_grab_dpr=w.devicePixelRatioF(),render_dpr=ratio,pixels=[image.width(),image.height()],version='0.4.0'))
 
 
 def execute(config,output):
-    config=json.loads(Path(config).read_text());out=Path(output);out.mkdir(parents=True,exist_ok=True);app=QApplication.instance() or QApplication([]);records=[]
+    config=json.loads(Path(config).read_text(encoding='utf-8'));out=Path(output);out.mkdir(parents=True,exist_ok=True);app=QApplication.instance() or QApplication([]);records=[]
     def wait(w):
         deadline=time.monotonic()+1200
         while w.process is not None and time.monotonic()<deadline:app.processEvents();time.sleep(.01)
@@ -65,7 +65,7 @@ def execute(config,output):
                     assert w.indices()==list(range(16));w.bin.setValue(10);w.stride.setValue(1)
                     w.history.append('basic timestamp/duration/coordinate controls; no preloaded recipe')
                 else:
-                    recipe=json.loads(Path(case['recipe']).read_text());w.apply_recipe(recipe)
+                    recipe=json.loads(Path(case['recipe']).read_text(encoding='utf-8'));w.apply_recipe(recipe)
                 if not config.get('normal_controls'):
                     expected=(w.start.value(),w.end.value());button=next(b for b in w.findChildren(QPushButton) if b.text()=='Apply timestamp')
                     for _ in range(10):button.click();app.processEvents();assert (w.start.value(),w.end.value())==expected
@@ -86,13 +86,13 @@ def execute(config,output):
                         capture(w,target/'06_workflow_selection.png',app)
                         w.tabs.setCurrentIndex(2);app.processEvents();capture(w,target/'07_workflow_verification.png',app)
                     assert sha(target/'bundle/numeric.h5')==sha(target/'result/numeric.h5')
-                    for f,digest in json.loads((target/'bundle/bundle_checksums.json').read_text()).items():assert sha(target/'bundle'/f)==digest
+                    for f,digest in json.loads((target/'bundle/bundle_checksums.json').read_text(encoding='utf-8')).items():assert sha(target/'bundle'/f)==digest
                 if not config.get('normal_controls') and name!='S01':
                     w.presentation.setCurrentIndex(w.presentation.findData('archive'));obs.phase='overview_export';w.start_export(target/'overview_bundle');wait(w)
                     w.open_result(target/'overview_bundle');app.processEvents();capture(w,target/'08_overview_reopened.png',app)
                     assert sha(target/'overview_bundle/numeric.h5')==sha(target/'result/numeric.h5')
                     w.open_result(target/'bundle');app.processEvents()
-                record=dict(case=name,run=run,frozen=bool(getattr(sys,'frozen',False)),qt_platform=app.platformName(),version='0.3.4',
+                record=dict(case=name,run=run,frozen=bool(getattr(sys,'frozen',False)),qt_platform=app.platformName(),version='0.4.0',
                     workflow=w.history,timings=w.timings,resources=obs.finish(),rss_method='psutil parent + recursive child RSS sampled every20ms; aggregate child peak, not unique physical memory',
                     cache_conditions='OS cache uncontrolled; no eviction; initial run not labelled cold',heartbeat_count=len(heartbeat),
                     max_event_loop_gap_s=max([b-a for a,b in zip(heartbeat,heartbeat[1:])] or [0]),

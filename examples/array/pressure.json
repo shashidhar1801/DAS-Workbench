@@ -1,0 +1,93 @@
+{
+  "schema": "array-1",
+  "version": "0.4.0",
+  "backend": "CPU float64",
+  "numpy": "2.5.4",
+  "scipy": "1.18.0",
+  "recording": {
+    "name": "/Recorder-C",
+    "profile": "lake-hdf5-2",
+    "n": 2056192,
+    "c": 4,
+    "fs": 49999.99999999999,
+    "unit": "Pa",
+    "origin": "2022-01-26T04:46:16.751820+00:00",
+    "coord": "Channel index",
+    "physical": false,
+    "quantity": "Received sound pressure",
+    "note": "Publisher calibration already applied; analogue response not established Publisher calibration; not independently calibrated",
+    "clock": "Explicit timezone-aware timestamp attributes",
+    "gauge": null,
+    "source_sha": "ccc1e437ab35912018c3de1a1fed5ef56789095dce515bd4658a45ea940a110d"
+  },
+  "sources": [
+    {
+      "name": "2022-01-26--04-46-16--Humpback.h5",
+      "bytes": 355911896,
+      "mtime_ns": 1792749107660000000
+    }
+  ],
+  "decoded_sha256": "c820669177f9bfed756b3bbfa58b969fa5bc10dd3156e356f759a7a920c76356",
+  "scale": null,
+  "recipe": {
+    "schema": "array-1",
+    "group": "/Recorder-C",
+    "first": 0,
+    "stop": 4,
+    "step": 1,
+    "trace": 0,
+    "start": 393007,
+    "end": 1893007,
+    "window": 5000,
+    "hop": 2500,
+    "trim": 0,
+    "lo": 100.0,
+    "hi": 2000.0,
+    "l0": 20.0,
+    "l1": 100.0,
+    "h0": 2000.0,
+    "h1": 2400.0,
+    "order": 4,
+    "bandpass": true,
+    "time_detrend": "constant",
+    "detrend": "constant",
+    "fk": "Off",
+    "vmin": 1400.0,
+    "vmax": 5000.0,
+    "sigma": 2.0,
+    "width": 1.0,
+    "budget": 25.0,
+    "origin": null,
+    "full_fk": false
+  },
+  "plan": {
+    "channels": 4,
+    "samples": 1500000,
+    "frames": 599,
+    "df": 9.999999999999998,
+    "dx": 1.0,
+    "residual_m": null,
+    "peak": 1266119328,
+    "output": 112785136,
+    "origin": 0.0,
+    "duration": 30.000000000000004,
+    "nyquist": 24999.999999999996,
+    "k_nyquist": null,
+    "dk": null,
+    "edge_samples": 2584
+  },
+  "branches": [
+    "raw",
+    "bp"
+  ],
+  "catalogue": null,
+  "median_db": {
+    "raw": null,
+    "bp": null
+  },
+  "statistics": {
+    "sections": 4,
+    "selected": 1
+  },
+  "elapsed_s": 0.331000916999983
+}

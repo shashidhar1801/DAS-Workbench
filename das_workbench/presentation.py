@@ -70,9 +70,9 @@ def concise_error(error):
 
 
 def about_text():
-    return ('DAS Workbench 0.3.4.post1\nLocal recording analysis and reproducible figure export.\n\n'
-            'Tested platform: macOS arm64. Native recording analysis: CPU float64.\n'
-            'Windows/NVIDIA and independent clean installation remain untested.\n'
+    return ('DAS Workbench 0.4.0\nLocal recording analysis and reproducible figure export.\n\n'
+            'Native and array analysis use CPU float64.\n'
+            'Eligible phase spectra can use CPU-audited Apple MLX or NVIDIA CUDA FFTs on supported systems.\n'
             'MIT application license; bundled third-party notices apply.\n\n'
             'Maintainer: Shashidhar Siddagangaiah\n'
             'Department of Systems Engineering and Naval Architecture\nNational Taiwan Ocean University, Keelung, Taiwan\n'

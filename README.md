@@ -1,59 +1,65 @@
 # DAS Workbench
 
-A desktop graphical interface for reproducible analysis of marine distributed acoustic sensing recordings.
+DAS Workbench is a desktop application for exploring marine distributed acoustic sensing (DAS) recordings. Select a cable section and time interval, compare waveforms and spectra, and save figures with the data and settings behind them.
 
-DAS Workbench connects recording inspection, time and cable-section selection, waveforms, spectrograms, power spectral densities, spatial RMS summaries, numerical verification, and figure export. It works on local files and preserves the distinction between native DAS measurements and calibrated acoustic pressure.
+## Downloads
 
-**Version: 0.3.4.post1.** This packaging update retains the scientific algorithms and saved-result contracts of v0.3.4. It adds the illustrated guide and dependency notices, removes an unused Qt virtual-keyboard component, and updates version/About text. The application is research software; its validation scope is documented below.
+| Download | Contents |
+|---|---|
+| [Mac · Apple silicon](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_0.4.0_macOS_arm64.zip) | CPU and Apple GPU |
+| [Windows x64 · CPU](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS-Workbench-0.4.0-win-x64-CPU-c4.zip) | CPU |
+| [Windows x64 · NVIDIA](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS-Workbench-0.4.0-win-x64-CUDA-g2.zip) | CPU and NVIDIA CUDA |
+| [Illustrated user guide](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_User_Guide.pdf) | PDF · 24 pages |
+| [Guide and worked examples](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_Standalone_User_Guide.zip) | ZIP · PDF, Word, recipes, figures and section scores |
+| [Five-minute demonstration](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_5min.mp4) | MP4 · narrated walkthrough |
+| [Video companion](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_Video_Companion.zip) | ZIP · English subtitles, transcript and chapters |
+| [Application source](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_0.4.0_Source.zip) | ZIP · code, tests and build instructions |
+| [Runtime notices](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_Runtime_Notices.txt) | Library licences and corresponding source |
+| [Checksums](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/SHA256SUMS.txt) | SHA-256 for the release files |
 
-## Start here
+**Mac** — Extract the ZIP and move **DAS Workbench.app** to Applications.
 
-1. Download the macOS arm64 application ZIP from the [Releases page](https://github.com/shashidhar1801/DAS-Workbench/releases) and verify its SHA256 against `SHA256SUMS.txt` in the same release.
-2. Extract the ZIP, copy **DAS Workbench.app** to a writable Applications folder, and launch it. The build is ad-hoc signed, not Apple notarized. See [Installation](docs/INSTALLATION.md) for the supported installation route and limitations.
-3. Choose **Recording analysis…** for the four public event examples, or stay in **Local phase analysis** for compatible OOI OptaSense files.
-4. Follow the [illustrated user guide](docs/USER_GUIDE.md). Download the PDF guide from Releases for an offline copy.
+**Windows** — Choose the CPU package for general use or the CUDA package for NVIDIA processing. Select **Extract All**, then open **DAS Workbench.exe** inside the extracted folder. Keep the accompanying `_internal` folder beside the executable.
 
-You can begin without a large recording download: **Synthetic demo** exercises the phase workspace, and the separate example-bundle release asset can be reopened through **Open saved result…**. Reanalysis and fresh source-based numerical verification require the matching original recording.
+Start with **Synthetic demo** to try the controls. For a guided analysis, follow the [Svalbard example](examples/README.md) or open an [example result bundle](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.3.4.post1/DAS_Workbench_Example_Bundles.zip) using **Recording analysis → Open saved result**.
 
-![Svalbard selection and result in the recording workspace](docs/screenshots/svalbard_selection.png)
+![Svalbard recording in DAS Workbench showing cable amplitude, a selected-channel spectrogram and the Welch power spectral density](docs/screenshots/recording-analysis.png)
 
-*Actual author-run v0.3.3 packaged-GUI capture using the Svalbard manuscript example. These controls and numerical definitions are retained in v0.3.4.post1. See the [screenshot record](docs/SCREENSHOT_PROVENANCE.json) for capture origins; this image is not a new independent user study.*
+*The Svalbard example shows how a selected channel relates to the surrounding cable. The time and distance controls at left define the interval shown in the plots.*
+
+## Choose a workspace
+
+| Workspace | What you can do |
+|---|---|
+| [Recording analysis](docs/USER_GUIDE.md) | Inspect a recording, select a trace, compare spectral windows and calculate statistics. Examine the Lake Zurich DAS, received pressure and nominal source signals at their native sampling rates. |
+| [Array analysis](docs/ARRAY_ANALYSIS.md) | Detrend and bandpass traces, map spectral power, rank cable sections and compare filtered traces using a frequency–wavenumber (f–k) view. |
+| Local phase analysis | Index compatible OOI North HDF5 files, display a full-fibre overview and run selected-channel spectra with pause and resume. |
+
+The application keeps native DAS quantities separate from acoustic pressure. CPU processing uses float64. Optional Apple MLX and NVIDIA CuPy backends compute eligible OOI spectral FFTs. The application checks each GPU batch against the CPU reference and records the processing path in the result.
+
+## Follow the five-minute demonstration
+
+| Time | Example | Guide pages |
+|---|---|---|
+| 00:00 | Choose a workspace | 1–3 |
+| 00:24 | Svalbard · select a cable section and verify the result | 4–8 |
+| 01:24 | Mediterranean · compare spectral windows | 9–10 |
+| 01:48 | Lake Zurich · align the recordings | 11 |
+| 02:12 | Trondheimsfjord · choose a measurement | 12 |
+| 02:24 | OOI North · compare filters, map power and inspect an arrival | 13–19 |
+| 04:12 | OOI North · plan a longer job, resume and export | 20–24 |
+
+[Read the transcript](docs/DAS_Workbench_Transcript.txt) · [View all chapters](docs/Video_chapters.csv) · [Get the example recordings and recipes](examples/README.md)
 
 ## Documentation
 
-- [Illustrated guide and manuscript tutorials](docs/USER_GUIDE.md)
-- [Exact example files, citations and recipes](examples/README.md)
-- [Scientific definitions and interpretation limits](docs/SCIENTIFIC_SCOPE.md)
-- [Installation, source execution and rebuilding](docs/INSTALLATION.md)
-- [Validation scope and release checks](docs/VALIDATION.md)
-- [Dependency licences and source access](THIRD_PARTY_NOTICES.md)
+- [Installation and source builds](docs/INSTALLATION.md)
+- [Quantities, units and scientific definitions](docs/SCIENTIFIC_SCOPE.md)
+- [Numerical verification and tests](docs/VALIDATION.md)
 - [Release history](CHANGELOG.md)
 
-## Supported workflows
+## Citation and licence
 
-| Workspace | Evaluated inputs | Computation |
-|---|---|---|
-| Recording analysis | Selected Svalbard MAT v5, Mediterranean and Trondheimsfjord ASN HDF5, Lake Zurich three-stream HDF5 | CPU float64; quantity-aware native analysis and independent numerical verification |
-| Local phase analysis | Compatible OOI OptaSense processed-phase HDF5; 200 and 1000 Hz examples | CPU float64; optional Apple MLX FFT with CPU comparison and fallback; streaming overview; spectral checkpoint/resume |
+Shashidhar Siddagangaiah. *DAS Workbench* (0.4.0). [Software citation](CITATION.cff). Cite the [original data providers](examples/README.md) for the recordings you use.
 
-Recognition is based on supported schemas and metadata, not simply a `.h5`, `.hdf5` or `.mat` extension. Arbitrary vendor formats are not guaranteed to work. Native recording folders are a bounded file picker, not a continuous multi-file merger. OOI collections are indexed into compatible continuous runs.
-
-The evaluated desktop platform is Apple Silicon macOS. Windows, Intel Mac, Linux desktop packaging, NVIDIA execution and independent clean-machine installation have not been established by this release. Backend availability is checked at runtime. GPU selection does not promise a speedup or measured full GPU occupancy.
-
-## Reproducibility and data
-
-Export folders retain numerical products, settings, source identity, scoped validation sidecars and PNG/PDF/SVG figures. Keep the whole folder together. Complete saved analysis products are retained without display clipping; original recordings remain necessary for reanalysis. Display-reduced waterfall data are not a replacement for the full original waveform array.
-
-The manuscript examples include source-associated whale and ship recordings and a controlled freshwater playback. Numerical agreement does not independently establish source identity, pressure calibration, clock synchronization or ecological interpretation. The [scientific scope](docs/SCIENTIFIC_SCOPE.md) records the unresolved metadata findings.
-
-Raw recordings are obtained from their original providers and are not bundled in the application or Git repository. The example export asset contains derived products under their source-data attribution terms. The terabyte-scale OOI collections and historical build/evidence directories are not part of the source download.
-
-## Licence and citation
-
-The application code and original documentation are released under the [MIT licence](LICENSE). Bundled dependencies retain their own licences, including LGPL terms for the Qt/PySide components. Dataset-derived examples and plots retain the source-data terms and attribution described in [examples/README.md](examples/README.md).
-
-Please cite the software using [CITATION.cff](CITATION.cff), give the version, and cite the original dataset for each recording you use. No archival DOI is claimed.
-
-Maintainer: **Shashidhar Siddagangaiah**, Department of Systems Engineering and Naval Architecture, National Taiwan Ocean University, Keelung, Taiwan. [ORCID](https://orcid.org/0000-0001-7248-6538). Contact: shashi.18j@gmail.com.
-
-For problems, open an issue with the version, platform, input schema, exact selection/settings and a diagnostic report. Do not post private recordings, credentials or private filesystem paths. See [CONTRIBUTING.md](CONTRIBUTING.md).
+The application code is available under the [MIT licence](LICENSE). See [third-party notices and corresponding source](THIRD_PARTY_NOTICES.md) for the bundled libraries.

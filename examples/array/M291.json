@@ -1,0 +1,93 @@
+{
+  "schema": "array-1",
+  "version": "0.4.0",
+  "backend": "CPU float64",
+  "numpy": "2.5.4",
+  "scipy": "1.18.0",
+  "recording": {
+    "name": "/data",
+    "profile": "asn-hdf5-1",
+    "n": 727,
+    "c": 13000,
+    "fs": 72.72727272727273,
+    "unit": "rad/(s*m)",
+    "origin": "2023-09-22T09:13:04.440000+00:00",
+    "coord": "Distance along fibre (m)",
+    "physical": true,
+    "quantity": "Phase rate per distance, as stored",
+    "note": "Gauge header versus README4m unresolved; spacing and analysis stride are separate Header declared; not independently calibrated",
+    "clock": "Unix epoch; UTC supported by source README",
+    "gauge": 1.0199999809265137,
+    "source_sha": "a430a81533be0a88da65981ecf5f0dea67d74d49fec14f32f3ce090c95607e04"
+  },
+  "sources": [
+    {
+      "name": "091304.hdf5",
+      "bytes": 38324400,
+      "mtime_ns": 1792746267170000000
+    }
+  ],
+  "decoded_sha256": "00fd3ced81d3795a6932879407ccb0aaf35b065c4224f9b7467b1407322b7583",
+  "scale": null,
+  "recipe": {
+    "schema": "array-1",
+    "group": "/data",
+    "first": 748,
+    "stop": 13000,
+    "step": 1,
+    "trace": 8663,
+    "start": 0,
+    "end": 727,
+    "window": 291,
+    "hop": 7,
+    "trim": 0,
+    "lo": 14.0,
+    "hi": 24.0,
+    "l0": 8.0,
+    "l1": 13.0,
+    "h0": 25.0,
+    "h1": 30.0,
+    "order": 4,
+    "bandpass": true,
+    "time_detrend": "constant",
+    "detrend": "constant",
+    "fk": "Off",
+    "vmin": 1400.0,
+    "vmax": 5000.0,
+    "sigma": 2.0,
+    "width": 1000.0,
+    "budget": 25.0,
+    "origin": null,
+    "full_fk": false
+  },
+  "plan": {
+    "channels": 12252,
+    "samples": 727,
+    "frames": 63,
+    "df": 0.2499218994064355,
+    "dx": 4.080752167698904,
+    "residual_m": 7.275957614183426e-12,
+    "peak": 1377316000,
+    "output": 77286032,
+    "origin": 3052.4026214387804,
+    "duration": 9.99625,
+    "nyquist": 36.36363636363637,
+    "k_nyquist": null,
+    "dk": null,
+    "edge_samples": 80
+  },
+  "branches": [
+    "raw",
+    "bp"
+  ],
+  "catalogue": null,
+  "median_db": {
+    "raw": null,
+    "bp": null
+  },
+  "statistics": {
+    "sections": 49,
+    "selected": 13
+  },
+  "elapsed_s": 1.6198933750001743
+}

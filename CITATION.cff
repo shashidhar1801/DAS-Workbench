@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "Please cite this software, its version, and the original datasets used. No archival DOI has been assigned."
+message: "Please cite this software, its version, and the original datasets used."
 title: "DAS Workbench: A graphical user interface for reproducible analysis of marine distributed acoustic sensing data"
 type: software
-version: 0.3.4.post1
+version: 0.4.0
 license: MIT
 authors:
   - family-names: Siddagangaiah
@@ -17,4 +17,4 @@ keywords:
   - reproducible workflows
 repository-code: https://github.com/shashidhar1801/DAS-Workbench
 url: https://github.com/shashidhar1801/DAS-Workbench
-date-released: 2026-10-31
+date-released: 2026-12-21

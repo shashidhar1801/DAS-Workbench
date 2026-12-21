@@ -34,7 +34,7 @@ def caption(directory):
 
 
 def figure(directory,presentation=None):
-    if presentation is None and (Path(directory)/'presentation.json').exists():presentation=json.loads((Path(directory)/'presentation.json').read_text())
+    if presentation is None and (Path(directory)/'presentation.json').exists():presentation=json.loads((Path(directory)/'presentation.json').read_text(encoding='utf-8'))
     if presentation and presentation.get('profile')!='archive':return publication_figure(directory,presentation)
     m,r=load_result(directory);layout=r.get('layout','case');d=Path(directory)
     with rc_context(STYLE):
@@ -112,11 +112,11 @@ def export(directory,destination,progress=lambda x:None,control=lambda:None,pres
         if 'validation' in m:
             if evidence(src)['status']=='rejected':raise ValueError('Rejected validation cannot be exported')
             shutil.copy2(src/m['validation']['file'],temp/m['validation']['file'])
-        if presentation is None and (src/'presentation.json').exists():presentation=json.loads((src/'presentation.json').read_text())
+        if presentation is None and (src/'presentation.json').exists():presentation=json.loads((src/'presentation.json').read_text(encoding='utf-8'))
         if presentation:
             presentation=dict(presentation,version='publication-layout-2',width_cm=18 if presentation.get('profile')!='archive' else 25,height_cm={'marine':12,'aligned':17,'resolution':13,'spatial':16}.get(presentation.get('profile'),23 if r.get('layout')=='aligned' else 20))
             dump(temp/'presentation.json',presentation)
-        (temp/'caption.txt').write_text(caption(src)+('\nPresentation: '+json.dumps(presentation)+'; layout only, scientific arrays and recipe retained. Figure dimensions and processing settings are recorded in the export metadata.\n' if presentation else ''))
+        (temp/'caption.txt').write_text(caption(src)+('\nPresentation: '+json.dumps(presentation)+'; layout only, scientific arrays and recipe retained. Figure dimensions and processing settings are recorded in the export metadata.\n' if presentation else ''),encoding='utf-8')
         with h5py.File(src/'numeric.h5') as h:
             for k in h:
                 g=h[k]

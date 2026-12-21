@@ -100,8 +100,8 @@ def smoke(output, real_overview=None):
     from .science import periodograms
     from .fixtures import signal_fixture
     sx=signal_fixture(200,10,4)[:,None,:]
-    _,_,gpu_report=periodograms(sx,200,800,backend="mlx")
-    atomic_json(output/"smoke.json",dict(passed=True,imported=imported,job_state=completed["state"],worker_workflow=True,overview_worker_and_export=True,metal_report=gpu_report,
+    _,_,gpu_report=periodograms(sx,200,800,backend="cupy" if sys.platform=="win32" else "mlx")
+    atomic_json(output/"smoke.json",dict(passed=True,imported=imported,job_state=completed["state"],worker_workflow=True,overview_worker_and_export=True,**({"cuda_report":gpu_report} if sys.platform=="win32" else {"metal_report":gpu_report}),
                                          frozen=bool(getattr(sys,"frozen",False)),diagnostics="diagnostics.json",app_version=__import__('das_workbench').__version__,
                                          stop_acknowledgement_seconds=acknowledgement,stop_completion_seconds=stop_completion,gui_heartbeat_count=len(heartbeat),
                                          interrupted_reopens_as_regenerate=True,previous_result_unchanged=True,full_extent_after_zoom_export=True,
@@ -129,7 +129,31 @@ def main(argv=None):
     pw=sub.add_parser("public-workflow");pw.add_argument("--config",required=True);pw.add_argument("--output",required=True)
     ps=sub.add_parser('public-stop-check');ps.add_argument('--config',required=True);ps.add_argument('--output',required=True)
     mc=sub.add_parser('maintenance-check',help='Focused maintenance checks using synthetic fixtures only');mc.add_argument('--output',required=True)
+    arr=sub.add_parser('array-check');arr.add_argument('--config',required=True);arr.add_argument('--output',required=True)
+    sub.add_parser('array-gui')
+    probe_cmd=sub.add_parser('rtx-probe',help='Local port check for the phase spectral path')
+    probe_cmd.add_argument('--fixtures',required=True)
+    probe_cmd.add_argument('--output',required=True)
+    probe_cmd.add_argument('--backend',choices=['cpu','cupy','mlx'],required=True)
+    phase=sub.add_parser("phase-check",help="Native Qt project, checkpoint and export test on one supplied recording")
+    phase.add_argument("--recording",required=True)
+    phase.add_argument("--output",required=True)
+    phase.add_argument("--backend",choices=["cpu","cupy","mlx"],required=True)
+    phase.add_argument("--expect-fallback",action="store_true")
     args=parser.parse_args(argv)
+    if args.command=="phase-check":
+        from validation.phase_check import execute
+        return execute(args)
+    if args.command=='rtx-probe':
+        from validation.rtx_probe import probe
+        return probe(args.fixtures,args.output,args.backend)
+    if args.command=='array-check':
+        from validation.array_workflow import execute
+        return execute(args.config,args.output)
+    if args.command=='array-gui':
+        from .array_ui import ArrayWindow,Q
+        app=Q.QApplication.instance() or Q.QApplication([]);window=ArrayWindow();window.show()
+        return app.exec()
     if args.command=='maintenance-check':
         from validation.limited_corrections import execute
         return execute(args.output)

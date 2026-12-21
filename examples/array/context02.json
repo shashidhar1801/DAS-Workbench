@@ -1,0 +1,94 @@
+{
+  "schema": "array-1",
+  "version": "0.4.0",
+  "backend": "CPU float64",
+  "numpy": "2.5.4",
+  "scipy": "1.18.0",
+  "recording": {
+    "name": "Processed phase",
+    "profile": "OOI",
+    "n": 12000,
+    "c": 32600,
+    "fs": 200.0,
+    "unit": "rad",
+    "origin": "2021-11-04T02:27:02.025000Z",
+    "coord": "Along fibre (m)",
+    "physical": true,
+    "note": "Phase retained in radians. No conversion to strain or pressure.",
+    "gauge": 51.0476188659668,
+    "clock": "UTC",
+    "quantity": "Processed phase"
+  },
+  "sources": [
+    {
+      "name": "North-C1-LR-P1kHz-GL50m-Sp2m-FS200Hz_2021-11-04T022702Z.h5",
+      "bytes": 813164886,
+      "mtime_ns": 1792585105670000000
+    }
+  ],
+  "decoded_sha256": "a61bc3572b73337023e25a21b0f8c30d10b0c9829d3ad7107f1dc03c4332b67b",
+  "scale": 9.587379924285257e-05,
+  "recipe": {
+    "schema": "array-1",
+    "group": "Processed phase",
+    "first": 5876,
+    "stop": 32322,
+    "step": 2,
+    "trace": 13760,
+    "start": 0,
+    "end": 12000,
+    "window": 200,
+    "hop": 100,
+    "trim": 400,
+    "lo": 14.0,
+    "hi": 28.0,
+    "l0": 7.0,
+    "l1": 14.0,
+    "h0": 28.0,
+    "h1": 35.0,
+    "order": 8,
+    "bandpass": true,
+    "time_detrend": "constant",
+    "detrend": "constant",
+    "fk": "Hybrid",
+    "vmin": 1400.0,
+    "vmax": 5000.0,
+    "sigma": 40.0,
+    "width": 1000.0,
+    "budget": 25.0,
+    "origin": 12000.0,
+    "full_fk": false
+  },
+  "plan": {
+    "channels": 13223,
+    "samples": 12000,
+    "frames": 111,
+    "df": 1.0,
+    "dx": 4.0838093757629395,
+    "residual_m": 0.0,
+    "peak": 13961743096,
+    "output": 116560352,
+    "origin": 12000.0,
+    "duration": 60.0,
+    "nyquist": 100.0,
+    "k_nyquist": 0.12243470593104991,
+    "dk": 1.8518446030560374e-05,
+    "edge_samples": 387
+  },
+  "branches": [
+    "raw",
+    "bp",
+    "fk"
+  ],
+  "catalogue": null,
+  "median_db": {
+    "raw": null,
+    "bp": null,
+    "fk": null
+  },
+  "statistics": {
+    "sections": 54,
+    "selected": 14
+  },
+  "elapsed_s": 15.776109417000043
+}

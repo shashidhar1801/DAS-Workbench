@@ -12,7 +12,7 @@ BUDGET=256*1024**2
 
 
 def dump(path, value):
-    Path(path).write_text(json.dumps(plain(value),indent=2,allow_nan=False))
+    Path(path).write_text(json.dumps(plain(value),indent=2,allow_nan=False),encoding='utf-8')
 
 
 def digest(value):
@@ -143,7 +143,7 @@ def analyse(path,recipe,destination,control=lambda:None,progress=lambda x:None):
         if recipe['event_review_status']=='unreviewed selection' and recipe.get('prior_event_review'):
             recipe['title']='Native recording | unreviewed selection'
             recipe['subtitle']=signals[0].quantity+' ['+signals[0].unit+']'
-        manifest=dict(schema=1,algorithm=ALGORITHM,app_version='0.3.4',backend='cpu-float64',source=source,signals=[],plan=p,
+        manifest=dict(schema=1,algorithm=ALGORITHM,app_version='0.4.0',backend='cpu-float64',source=source,signals=[],plan=p,
                       statuses=dict(source_integrity=source['integrity'],schema='validated native profile',quantity='See each signal',event_review=recipe.get('event_review','Not supplied'),numerical_validation='not supplied'))
         with h5py.File(temp/'numeric.h5','w') as h:
             h.attrs['algorithm']=ALGORITHM
@@ -176,7 +176,7 @@ def analyse(path,recipe,destination,control=lambda:None,progress=lambda x:None):
 
 
 def load_result(directory):
-    d=Path(directory);m=json.loads((d/'manifest.json').read_text());r=json.loads((d/'recipe.json').read_text())
+    d=Path(directory);m=json.loads((d/'manifest.json').read_text(encoding='utf-8'));r=json.loads((d/'recipe.json').read_text(encoding='utf-8'))
     if sha(d/'numeric.h5')!=m['numeric_sha256'] or sha(d/'recipe.json')!=m['recipe_sha256']:raise ValueError('Numeric or recipe hash mismatch')
     scope=digest(dict(source=m['source'],recipe=r,signals=m['signals'],backend=m['backend'],algorithm=m['algorithm']))
     if scope!=m['scope_sha256']:raise ValueError('Result scope changed')
@@ -190,7 +190,7 @@ def evidence(directory):
         if not v:return dict(status='not supplied')
         if Path(v['file']).name!=v['file']:raise ValueError('Unsafe sidecar path')
         if sha(d/v['file'])!=v['sha256']:raise ValueError('Sidecar hash mismatch')
-        report=json.loads((d/v['file']).read_text())
+        report=json.loads((d/v['file']).read_text(encoding='utf-8'))
         for k in ['numeric_sha256','recipe_sha256','scope_sha256']:
             if report[k]!=m[k]:raise ValueError(k+' mismatch')
         if report['status']=='passed' and (not report['checks'] or not all(report['checks'].values())):raise ValueError('Report has failed checks')

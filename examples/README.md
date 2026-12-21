@@ -1,8 +1,8 @@
-# Manuscript examples
+# Example recordings and settings
 
-The recipes in `recipes/` reproduce the manuscript's native sample and channel selections. Open the matching recording first, then use **Load settings…**. Recipe filenames here are descriptive; the original development labels were F02 (Svalbard), F01 (Mediterranean), F04 (Lake Zurich), F03 (Trondheimsfjord), and S01 (window comparison).
+Download the [worked examples](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_Standalone_User_Guide.zip) for the illustrated guide. For a new calculation, open the matching recording and choose **Load settings**. [Recording recipes](recipes) select an interval and channel range. [Array settings](array) define the grid, spectral windows and filters.
 
-The separate release asset `DAS_Workbench_Example_Bundles.zip` contains historical v0.3.3 GUI exports with their original manifests, numerical arrays, settings, captions and validation sidecars. Open a case folder using **Open saved result…**. Its historical version and validation dates are intentionally preserved. Reopening a bundle does not rerun its analysis. To perform fresh numerical verification, also open the exact original recording.
+To explore a completed recording analysis, extract the [example bundles](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.3.4.post1/DAS_Workbench_Example_Bundles.zip), choose **Open saved result** and select the folder containing the manifest. The original recording is needed to repeat the numerical checks.
 
 ## Recordings and attribution
 

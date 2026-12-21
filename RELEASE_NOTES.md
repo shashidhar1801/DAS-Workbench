@@ -1,24 +1,22 @@
-# DAS Workbench 0.3.4.post1
+Explore cable sections with **Array analysis**. Compare baseline, bandpass and hybrid f–k views, map power in a selected frequency band and rank sections for closer inspection. Save the figures, numerical results and processing settings together.
 
-This release package adds an illustrated tutorial for the manuscript examples and improves public distribution of the existing v0.3.4 application.
+| Download | Contents |
+|---|---|
+| [Mac · Apple silicon](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_0.4.0_macOS_arm64.zip) | CPU and Apple GPU |
+| [Windows x64 · CPU](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS-Workbench-0.4.0-win-x64-CPU-c4.zip) | CPU |
+| [Windows x64 · NVIDIA](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS-Workbench-0.4.0-win-x64-CUDA-g2.zip) | CPU and NVIDIA CUDA |
+| [Illustrated user guide](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_User_Guide.pdf) | PDF · 24 pages |
+| [Guide and worked examples](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_Standalone_User_Guide.zip) | ZIP · PDF, Word, recipes, figures and section scores |
+| [Five-minute demonstration](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_5min.mp4) | MP4 · narrated walkthrough |
+| [Video companion](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_Video_Companion.zip) | ZIP · English subtitles, transcript and chapters |
+| [Application source](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_0.4.0_Source.zip) | ZIP · code, tests and build instructions |
+| [Runtime notices](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_Runtime_Notices.txt) | Library licences and corresponding source |
+| [Checksums](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/SHA256SUMS.txt) | SHA-256 for the release files |
 
-## Included
+**Mac** — Extract the ZIP and move **DAS Workbench.app** to Applications.
 
-- A 16-page guide with genuine GUI screenshots, exact example selections and recipes, installation instructions, verification, export/reopen, Stop and spectral checkpoint/resume guidance.
-- Svalbard, Mediterranean, Lake Zurich and Trondheimsfjord tutorials; the Mediterranean window comparison; and bounded OOI CPU/Apple-GPU and full-fibre overview tutorials.
-- MIT application source, tests, independent reference code, dependency notices and author citation metadata.
-- A separately packaged Apple Silicon Mac app and historical example exports with numerical products and scoped validation evidence.
+**Windows** — Choose the CPU package for general use or the CUDA package for NVIDIA processing. Select **Extract All**, then open **DAS Workbench.exe** inside the extracted folder. Keep the accompanying `_internal` folder beside the executable.
 
-The application-code changes are limited to version and About text. The package omits an unused Qt Virtual Keyboard component and includes upstream Qt/PySide licence texts and corresponding-source access. Scientific modules, native quantity definitions and OOI checkpoint/resume behavior are unchanged.
+The [illustrated guide](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_User_Guide.pdf) and [five-minute demonstration](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_5min.mp4) follow the Svalbard, Mediterranean, Lake Zurich, Trondheimsfjord and OOI North examples.
 
-## Validation and limitations
-
-The source suite passed all 102 tests. The frozen package passed its offscreen synthetic maintenance checks and strict signature verification. Nine historical saved-result folders passed reopening/integrity checks. These checks do not replace fresh source-based real-recording analysis, independent installation or usability testing. The application is ad-hoc signed and not notarized. See [validation scope](docs/VALIDATION.md).
-
-## Downloads
-
-Choose the app ZIP and PDF guide for normal use. The source ZIP is for inspection and rebuilding. The example-bundle ZIP allows reopening historical saved results without downloading all original recordings. Original recordings are needed for reanalysis and fresh source-based verification.
-
-The Qt and PySide source archives are separate corresponding-source downloads. They are not needed to launch the app or read the guide. All release files have SHA256 fingerprints in the accompanying manifest. Raw multi-gigabyte recordings, the terabyte-scale OOI collections, manuscript drafts, credentials and build caches are excluded.
-
-Repository: https://github.com/shashidhar1801/DAS-Workbench. No archival DOI is claimed.
+[Installation](https://github.com/shashidhar1801/DAS-Workbench/blob/v0.4.0/docs/INSTALLATION.md) · [Recordings and recipes](https://github.com/shashidhar1801/DAS-Workbench/blob/v0.4.0/examples/README.md) · [Licence and dependency sources](https://github.com/shashidhar1801/DAS-Workbench/blob/v0.4.0/THIRD_PARTY_NOTICES.md)

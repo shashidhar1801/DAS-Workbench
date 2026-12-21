@@ -36,6 +36,9 @@ class PublicWindow(Q.QMainWindow):
         root=Q.QWidget();self.setCentralWidget(root);v=Q.QVBoxLayout(root);bar=Q.QGridLayout();v.addLayout(bar)
         for i,(label,slot) in enumerate([('Open recording…',self.choose_recording),('Open folder…',self.choose_folder),('Load settings…',self.choose_recipe),('Save settings…',self.save_recipe),('Open saved result…',self.choose_result),('About',lambda:Q.QMessageBox.information(self,'About DAS Workbench',about_text()))]):
             b=Q.QPushButton(label);b.clicked.connect(slot);bar.addWidget(b,i//3,i%3)
+        from .array_ui import launch as arrays
+        self.array_button=Q.QPushButton('Array analysis…')
+        self.array_button.clicked.connect(lambda:arrays(self));bar.addWidget(self.array_button,2,0,1,3)
         splitter=Q.QSplitter();v.addWidget(splitter,1);left=Q.QWidget();lv=Q.QVBoxLayout(left);scroll=Q.QScrollArea();scroll.setWidgetResizable(True);scroll.setWidget(left);scroll.setMinimumWidth(450);shell=Q.QWidget();outer=Q.QVBoxLayout(shell);outer.setContentsMargins(0,0,0,0);outer.addWidget(scroll,1);splitter.addWidget(shell)
         self.name=Q.QLabel('Open a supported recording to begin');self.name.setWordWrap(True);self.name.setMaximumWidth(430);self.name.setSizePolicy(Q.QSizePolicy.Ignored,Q.QSizePolicy.Preferred);lv.addWidget(self.name)
         lv.addWidget(Q.QLabel('<b>Select time and cable section</b>'));self.basic=Q.QFormLayout();self.basic.setFieldGrowthPolicy(Q.QFormLayout.AllNonFixedFieldsGrow);self.basic.setRowWrapPolicy(Q.QFormLayout.WrapLongRows);lv.addLayout(self.basic)
@@ -101,7 +104,7 @@ class PublicWindow(Q.QMainWindow):
         save=Q.QPushButton('Save diagnostic report…');layout.addWidget(save)
         def write():
             path,_=Q.QFileDialog.getSaveFileName(dialog,'Save diagnostic report','','Text (*.txt)')
-            if path:Path(path).write_text(content)
+            if path:Path(path).write_text(content,encoding='utf-8')
         save.clicked.connect(write);dialog.exec()
     def report_error(self,error):
         self.last_error=str(error);self.status.setText('Error: '+concise_error(error));self.detail_button.show()
@@ -202,7 +205,7 @@ class PublicWindow(Q.QMainWindow):
         self.fft.setValue(spec.get('nfft') or 0);self.title.setText(recipe['title']);self.aligned.setChecked(recipe.get('layout')=='aligned');self.compare.setChecked(recipe.get('layout')=='comparison');self.level.setCurrentText(str(spec.get('pressure_window_s','Off')));self.sync_time_fields();self.sync_coordinate_fields();v=self.signals[self.group.currentIndex()].coordinates[self.coordinate.currentText()];self.coord_low.setValue(float(np.min(v[ch])));self.coord_high.setValue(float(np.max(v[ch])));self.coord_trace.setValue(float(v[spec['trace']]));self.history.append('select / recipe loaded');self.show_plan();self.update_review()
     def choose_recipe(self):
         f,_=Q.QFileDialog.getOpenFileName(self,'Load processing settings','','JSON (*.json)')
-        if f:self.guard(lambda:self.apply_recipe(json.loads(Path(f).read_text())))
+        if f:self.guard(lambda:self.apply_recipe(json.loads(Path(f).read_text(encoding='utf-8'))))
     def save_recipe(self):
         f,_=Q.QFileDialog.getSaveFileName(self,'Save settings','','JSON (*.json)')
         if f:self.guard(lambda:dump(f,self.recipe()))

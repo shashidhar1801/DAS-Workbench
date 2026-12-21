@@ -1,0 +1,80 @@
+DAS WORKBENCH    /    Five-minute video guide
+Shashidhar Siddagangaiah • National Taiwan Ocean University
+
+00:00    DAS Workbench    /    Explore a sound along a fibre
+How far along a fibre can you follow a sound? In five minutes, we’ll explore five recordings with DAS Workbench.
+
+00:12    Getting started    /    Choose a workspace
+Open Recording analysis for a single recording or several synchronised sensors. Array analysis adds filtering and maps. The project window handles long recordings.
+
+00:24    Svalbard    /    Inspect the recording
+In Recording analysis, choose Open recording and select the Svalbard file. Check the signal group, clock and units. This fibre measures strain.
+
+00:36    Svalbard    /    Load the selection
+Choose Load settings and open the Svalbard recipe supplied with the guide. Check the selected channel and time interval, then preview the native trace.
+
+00:48    Svalbard    /    Read the cable view
+Choose Run analysis and give the result a new folder name. The waterfall shows time along the bottom and distance up the side.
+
+01:00    Svalbard    /    Relate the spectrum to the trace
+The average spectrum has its largest peak near half a hertz. The spectrogram also reveals short, descending features between thirty and sixty hertz.
+
+01:12    Recording analysis    /    Check the numerical result
+Choose Numerical verification while the original recording is still available. Review the individual checks, then export the figure and its data together.
+
+01:24    Mediterranean    /    Change the spectral window
+Open the Mediterranean recording and load the window comparison recipe. Compare the same trace with one and four second windows.
+
+01:36    Mediterranean    /    Hold the selection fixed
+Both views show energy near twenty-one hertz. The longer window separates frequencies more finely. Look at the edges. Fewer complete frames fit inside the recording.
+
+01:48    Lake Zurich    /    Align the receivers
+Open the lake playback and load the three-stream recipe. Follow the same thirty seconds through the fibre, hydrophone and source reference.
+
+02:00    Lake Zurich    /    Compare like quantities
+The hydrophone measures pressure, while the fibre records strain rate. Compare when the bursts arrive. Each receiver keeps its own units.
+
+02:12    Trondheimsfjord    /    Choose a measure
+In the vessel recording, inspect the waveform and the twenty to ninety hertz band. The strongest section by overall amplitude ranks last by relative band energy.
+
+02:24    OOI North    /    Open the North cable example
+Switch to Array analysis and open the North cable minute shown here. Choose the OOI preset, then press Apply preset.
+
+02:36    OOI North    /    Check the aperture
+Read the channel limits and step. The stop index is excluded. Every second channel enters this analysis. The trace must belong to that selection.
+
+02:48    OOI North    /    Set the frequency band
+Keep mean removal for the trace and for each spectral frame. The target runs from fourteen to twenty-eight hertz. The adjacent bands provide context.
+
+03:00    OOI North    /    Compare two filters
+Enable the zero-phase bandpass and set the spatial mode to Hybrid. Both filters start with the same centred waveform, so you can compare their effects.
+
+03:12    OOI North    /    Pair the arrival times
+For this minute, use Pair HDF5 to attach the matching arrival catalogue. Check the memory estimate, then choose Analyse selection.
+
+03:24    OOI North    /    Find a feature on the map
+Read the spectral map horizontally for time and vertically for distance. The lower profile shows where the chosen band stands out against neighbouring frequencies.
+
+03:36    OOI North    /    Inspect one channel
+Open Trace and PSD and switch from Baseline to Bandpass. Select Hybrid to see how spatial filtering changes the same arrivals.
+
+03:48    OOI North    /    Read the spatial filter
+Open Signed f–k to inspect energy by frequency and spatial wavenumber. The panel on the right shows the part favoured by the filter.
+
+04:00    OOI North    /    Verify and reopen
+Use Check trace, then Export bundle to save the maps and section scores. Select Reopen bundle to recover the result and check its integrity.
+
+04:12    OOI project    /    Explore a longer recording
+In the project window, add recording folders and check the continuous runs. Generate a full-fibre overview to compare the waterfall, one trace and channel amplitudes.
+
+04:24    Phase spectra    /    Choose the processor
+Start with the CPU. For phase spectra you can also choose an Apple or NVIDIA GPU. The application checks each batch of Fourier transforms against the CPU calculation.
+
+04:36    Phase spectra    /    Resume a spectral job
+Choose Pause and let the current unit finish. Select the paused job and resume it. Use the Spectrogram and PSD tabs to inspect the completed analysis.
+
+04:48    Export and reuse    /    Share a reproducible result
+Export the figure and data. Keep the entire result folder together. Use the illustrated guide and supplied recipes to repeat these examples on your workstation.
+
+
+Recording sources and exact settings are listed in the illustrated guide and the accompanying Recipes folder.
