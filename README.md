@@ -9,9 +9,10 @@ DAS Workbench is a desktop application for exploring marine distributed acoustic
 | [Mac · Apple silicon](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_0.4.0_macOS_arm64.zip) | CPU and Apple GPU |
 | [Windows x64 · CPU](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS-Workbench-0.4.0-win-x64-CPU-c4.zip) | CPU |
 | [Windows x64 · NVIDIA](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS-Workbench-0.4.0-win-x64-CUDA-g2.zip) | CPU and NVIDIA CUDA |
-| [Illustrated user guide](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_User_Guide.pdf) | PDF · 24 pages |
+| [Illustrated user guide](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_User_Guide.pdf) | PDF · 24 pages, including a Svalbard detrending exercise |
 | [Guide and worked examples](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_Standalone_User_Guide.zip) | ZIP · PDF, Word, recipes, figures and section scores |
-| [Five-minute demonstration](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_5min.mp4) | MP4 · narrated walkthrough |
+| [Five-minute demonstration · silent](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_5min_Silent.mp4) | MP4 · on-screen captions and 25 chapters |
+| [Five-minute demonstration · narrated](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_5min.mp4) | MP4 · original walkthrough with audio |
 | [Video companion](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_Video_Companion.zip) | ZIP · English subtitles, transcript and chapters |
 | [Application source](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_0.4.0_Source.zip) | ZIP · code, tests and build instructions |
 | [Runtime notices](https://github.com/shashidhar1801/DAS-Workbench/releases/download/v0.4.0/DAS_Workbench_Runtime_Notices.txt) | Library licences and corresponding source |
@@ -41,7 +42,8 @@ The application keeps native DAS quantities separate from acoustic pressure. CPU
 
 | Time | Example | Guide pages |
 |---|---|---|
-| 00:00 | Choose a workspace | 1–3 |
+| 00:00 | Explore a sound along a fibre | 1 |
+| 00:12 | Choose a workspace | 1–3 |
 | 00:24 | Svalbard · select a cable section and verify the result | 4–8 |
 | 01:24 | Mediterranean · compare spectral windows | 9–10 |
 | 01:48 | Lake Zurich · align the recordings | 11 |
