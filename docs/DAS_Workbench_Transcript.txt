@@ -76,5 +76,13 @@ Choose Pause and let the current unit finish. Select the paused job and resume i
 04:48    Export and reuse    /    Share a reproducible result
 Export the figure and data. Keep the entire result folder together. Use the illustrated guide and supplied recipes to repeat these examples on your workstation.
 
+VISUAL NOTES   /   Additional information on screen, separate from speech
 
-Recording sources and exact settings are listed in the illustrated guide and the accompanying Recipes folder.
+02:18–02:24   Trondheimsfjord. The first complete 1 km section ranks 1st of 21 for broadband RMS and 21st of 21 for the 20–90 Hz spectral ratio. See guide p. 12.
+03:12–03:24   For this example, the matching arrival catalogue is saved locally as 165.h5. See guide pp. 4 and 16.
+03:40–03:48   OOI North. Median local contrast for 50,183 eligible channel picks in this minute is 3.99 dB for original phase, 4.23 dB for bandpass and 7.47 dB for Hybrid f–k. The displayed trace is 13,760. See guide pp. 17–18.
+04:24–04:36   The recording shows macOS. CPU runs on macOS and Windows. Apple MLX is for Apple silicon and NVIDIA CUDA for Windows. Each GPU FFT batch is checked against the CPU.
+04:36–04:48   The pause and resume example uses 64 channels over 60 s. The first CPU trial in the guide uses 20 channels.
+04:54–05:00   DAS Workbench v0.4.0. Software, illustrated guide and worked examples at https://github.com/shashidhar1801/DAS-Workbench
+
+Use the illustrated guide and the Recipes folder in DAS_Workbench_Standalone_User_Guide.zip. Recording_sources.txt identifies the original files.
